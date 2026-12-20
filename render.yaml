@@ -1,0 +1,34 @@
+# Render Blueprint: New → Blueprint → connect this repository.
+# Free plan: no persistent disk, so visitor accounts and Site Editor changes
+# are reset on every restart or deploy. For persistent storage switch to
+# plan: starter and add the disk block shown at the end of this file.
+services:
+  - type: web
+    name: travelhorizon
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "20"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+# Persistent storage (paid plans only):
+#   plan: starter
+#   envVars: CONTENT_FILE=/var/data/content.json, USERS_FILE=/var/data/users.json
+#   disk:
+#     name: travelhorizon-content
+#     mountPath: /var/data
+#     sizeGB: 1
